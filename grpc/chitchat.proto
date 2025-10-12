@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package grpc;
+
+option go_package = "github.com/augustlh/chitchat/grpc";
+
+service ChitChatService {
+  //rpc Connect(ConnectRequest) returns (ConnectResponse);
+  //rpc Disconnect(DisconnectRequest) returns (DisconnectResponse);
+  rpc Stream(stream StreamRequest) returns (stream StreamResponse);
+}
+
+//message ConnectRequest {
+//string username = 1;
+//}
+
+//message ConnectResponse {
+//string token = 1;
+//}
+
+//message DisconnectRequest {
+//int32 token = 1;
+//}
+
+//message DisconnectResponse {}
+
+message StreamRequest {
+  string message = 1;
+}
+
+message StreamResponse {
+  oneof event {
+    ClientLogin client_login = 1;
+    ClientLogout client_logout = 2;
+    ChatMessage client_message = 3;
+    ServerShutdown server_shutdown = 4;
+  }
+
+  message ClientLogin {
+    string username = 1;
+  }
+
+  message ClientLogout {
+    string username = 1;
+  }
+
+  message ChatMessage {
+    string username = 1;
+    string message = 2;
+  }
+
+  message ServerShutdown {}
+}
